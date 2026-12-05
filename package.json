@@ -1,0 +1,65 @@
+{
+  "name": "@agentregistrar/mpp",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Agent Identity Protocol request-identity verifier and client prover for the Machine Payments Protocol (mppx).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentregistrar/mpp.git"
+  },
+  "homepage": "https://github.com/agentregistrar/mpp#readme",
+  "bugs": {
+    "url": "https://github.com/agentregistrar/mpp/issues"
+  },
+  "keywords": [
+    "mpp",
+    "mppx",
+    "machine-payments-protocol",
+    "agent-identity",
+    "agent-identity-protocol",
+    "agentregistrar",
+    "ed25519",
+    "jwt"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "peerDependencies": {
+    "mppx": ">=0.22.0",
+    "zod": "^3.24.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "jose": "^6.0.10",
+    "mppx": "^0.22.7",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm typecheck && pnpm build"
+  }
+}
