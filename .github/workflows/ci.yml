@@ -6,9 +6,6 @@ on:
       - main
   pull_request:
 
-env:
-  GIT_DEFAULT_HASH: sha256
-
 permissions:
   contents: read
 

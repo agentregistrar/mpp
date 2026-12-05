@@ -11,9 +11,6 @@ on:
     tags:
       - "v*"
 
-env:
-  GIT_DEFAULT_HASH: sha256
-
 permissions:
   contents: read
 
